@@ -28,7 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['role' => EnsureUserHasRole::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $isApi = fn (Request $request) => $request->is('api/*');
+        $isApi = fn (Request $request) => $request->is('api', 'api/*');
 
         $exceptions->shouldRenderJsonWhen(fn (Request $request) => $isApi($request) || $request->expectsJson());
 
